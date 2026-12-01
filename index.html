@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Short-Form Video Editing</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fff;
+      color: #111;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    /* Hero */
+    .hero-video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+    .hero-video iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .hero-content {
+      text-align: center;
+      padding: 24px 16px 32px;
+    }
+    .hero-content p {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    .countdown {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-block;
+      background: #7C3AED;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #6D28D9;
+    }
+    /* Style selector */
+    .section {
+      padding: 40px 0;
+    }
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .styles-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .styles-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .style-card {
+      flex: 0 0 160px;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #fff;
+    }
+    .style-card.selected {
+      border-color: #7C3AED;
+      border-width: 2px;
+    }
+    .style-card img {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      display: block;
+    }
+    .style-card span {
+      display: block;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+    }
+    /* Portfolio grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (min-width: 960px) {
+      .grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+    .video-card {
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+    .player-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .player-wrap.active iframe {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background-size: cover;
+      background-position: center;
+    }
+    .player-wrap.active .thumb-overlay {
+      display: none;
+    }
+    .play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      background: rgba(124, 58, 237, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .play-icon::after {
+      content: "";
+      width: 0;
+      height: 0;
+      border-left: 14px solid #fff;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      margin-left: 3px;
+    }
+    .video-info {
+      padding: 12px;
+    }
+    .video-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .label {
+      font-size: 12px;
+      color: #666;
+    }
+    /* Pricing */
+    .pricing {
+      text-align: center;
+      padding: 48px 16px;
+      border-top: 1px solid #eee;
+    }
+    .price-row {
+      margin: 12px 0;
+      font-size: 18px;
+    }
+    .price-row strong {
+      color: #7C3AED;
+    }
+    .note {
+      font-size: 13px;
+      color: #666;
+      margin: 16px 0 24px;
+    }
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 16px;
+      border-top: 1px solid #eee;
+      font-size: 14px;
+    }
+    footer a {
+      color: #7C3AED;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-video" id="heroVideo"></div>
+  <div class="hero-content">
+    <p>Short-form video editing that makes your content stand out.</p>
+    <div class="countdown">Free 7-day trial until 10 December</div>
+    <a class="btn" href="https://wa.me/917078343501" target="_blank">Chat on WhatsApp</a>
+  </div>
+
+  <div class="container">
+    <section class="section">
+      <h2>Select Your Style</h2>
+      <div class="styles-scroll" id="styles"></div>
+    </section>
+
+    <section class="section">
+      <div class="grid" id="portfolio"></div>
+    </section>
+  </div>
+
+  <section class="pricing">
+    <h2>Pricing</h2>
+    <div class="price-row">First Month: <strong>$30</strong></div>
+    <div class="price-row">Next 3 Months: <strong>$60</strong>/month</div>
+    <div class="note">Regular rate $100/month after 4 months</div>
+    <a class="btn" href="https://wa.me/917078343501" target="_blank">Chat on WhatsApp</a>
+  </section>
+
+  <footer>
+    WhatsApp: <a href="https://wa.me/917078343501" target="_blank">+91 7078343501</a>
+  </footer>
+
+  <script>
+    let ytApiReady = false;
+    let players = {};
+    let currentPlaying = null;
+    let data = null;
+
+    function onYouTubeIframeAPIReady() {
+      ytApiReady = true;
+      if (data) initPlayers();
+    }
+
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    async function init() {
+      const res = await fetch('portfolio.json');
+      data = await res.json();
+      renderHero();
+      renderStyles();
+      renderPortfolio(data.styles[0].slug);
+      if (ytApiReady) initPlayers();
+    }
+
+    function renderHero() {
+      const id = data.intro_video_id;
+      document.getElementById('heroVideo').innerHTML = `
+        <iframe src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1&modestbranding=1&rel=0&controls=0&fs=0&iv_load_policy=3&loop=1&playlist=${id}" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      `;
+    }
+
+    function renderStyles() {
+      const container = document.getElementById('styles');
+      container.innerHTML = data.styles.map((style, i) => `
+        <div class="style-card ${i === 0 ? 'selected' : ''}" data-slug="${style.slug}">
+          <img src="${style.thumbnail}" alt="${style.title}">
+          <span>${style.title}</span>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.style-card').forEach(card => {
+        card.addEventListener('click', () => {
+          container.querySelectorAll('.style-card').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          renderPortfolio(card.dataset.slug);
+        });
+      });
+    }
+
+    function renderPortfolio(slug) {
+      const style = data.styles.find(s => s.slug === slug);
+      const container = document.getElementById('portfolio');
+      container.innerHTML = style.videos.map((v, idx) => {
+        const uid = `v-${slug.replace(/-/g, '')}-${idx}`;
+        return `
+          <div class="video-card" data-uid="${uid}" data-videoid="${v.youtube_id}">
+            <div class="player-wrap" id="wrap-${uid}">
+              <div class="thumb-overlay" style="background-image:url('https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg')">
+                <div class="play-icon"></div>
+              </div>
+              <div id="player-${uid}"></div>
+            </div>
+            <div class="video-info">
+              <div class="video-title">${v.title}</div>
+              <div class="label">Before / After</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Attach click handlers
+      container.querySelectorAll('.thumb-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+          const wrap = overlay.parentElement;
+          const uid = wrap.parentElement.dataset.uid;
+          activatePlayer(uid);
+        });
+      });
+
+      // Intersection Observer for muted autoplay
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const uid = entry.target.parentElement.dataset.uid;
+            if (entry.isIntersecting && currentPlaying !== uid) {
+              const player = players[uid];
+              if (player && typeof player.mute === 'function') {
+                player.mute();
+                player.playVideo();
+              }
+            } else if (!entry.isIntersecting && currentPlaying !== uid) {
+              const player = players[uid];
+              if (player && typeof player.pauseVideo === 'function') {
+                player.pauseVideo();
+              }
+            }
+          });
+        }, { threshold: 0.6 });
+
+        container.querySelectorAll('.player-wrap').forEach(wrap => observer.observe(wrap));
+      }
+
+      if (ytApiReady) initPlayersForCurrent();
+    }
+
+    function initPlayers() {
+      initPlayersForCurrent();
+    }
+
+    function initPlayersForCurrent() {
+      document.querySelectorAll('[id^="player-"]').forEach(el => {
+        const uid = el.id.replace('player-', '');
+        if (players[uid]) return;
+        const videoId = getVideoIdFromUid(uid);
+        if (!videoId) return;
+
+        players[uid] = new YT.Player(el.id, {
+          videoId: videoId,
+          playerVars: {
+            autoplay: 1,
+            mute: 1,
+            modestbranding: 1,
+            rel: 0,
+            controls: 0,
+            fs: 0,
+            iv_load_policy: 3,
+            playsinline: 1
+          },
+          events: {
+            onReady: (e) => {
+              e.target.mute();
+              e.target.playVideo();
+              setTimeout(() => {
+                e.target.pauseVideo();
+              }, 300);
+            },
+            onStateChange: (e) => {
+              if (e.data === YT.PlayerState.ENDED) {
+                const wrap = document.getElementById('wrap-' + uid);
+                if (wrap) wrap.classList.remove('active');
+                if (currentPlaying === uid) currentPlaying = null;
+              }
+            }
+          }
+        });
+      });
+    }
+
+    function getVideoIdFromUid(uid) {
+      const card = document.querySelector(`.video-card[data-uid="${uid}"]`);
+      return card ? card.dataset.videoid : null;
+    }
+
+    function activatePlayer(uid) {
+      // Pause and mute all others
+      Object.keys(players).forEach(id => {
+        if (id !== uid && players[id] && typeof players[id].pauseVideo === 'function') {
+          players[id].pauseVideo();
+          players[id].mute();
+          const wrap = document.getElementById('wrap-' + id);
+          if (wrap) wrap.classList.remove('active');
+        }
+      });
+
+      const player = players[uid];
+      const wrap = document.getElementById('wrap-' + uid);
+      if (player && wrap) {
+        wrap.classList.add('active');
+        player.unMute();
+        player.playVideo();
+        currentPlaying = uid;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

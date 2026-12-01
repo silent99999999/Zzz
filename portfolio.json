@@ -1,0 +1,54 @@
+{
+  "intro_video_id": "dQw4w9WgXcQ",
+  "styles": [
+    {
+      "slug": "normal-vlog",
+      "title": "Normal Vlog Style",
+      "thumbnail": "https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg",
+      "videos": [
+        {
+          "title": "Day 4 Update - Before / After",
+          "youtube_id": "jNQXAC9IVRw",
+          "type": "before-after"
+        }
+      ]
+    },
+    {
+      "slug": "normal-caption",
+      "title": "Normal Caption",
+      "thumbnail": "https://i.ytimg.com/vi/9bZkp7q19f0/hqdefault.jpg",
+      "videos": [
+        {
+          "title": "Caption Style Sample",
+          "youtube_id": "9bZkp7q19f0",
+          "type": "before-after"
+        }
+      ]
+    },
+    {
+      "slug": "product-review",
+      "title": "Product Review",
+      "thumbnail": "https://i.ytimg.com/vi/kJQP7kiw5Fk/hqdefault.jpg",
+      "videos": [
+        {
+          "title": "Product Review Sample",
+          "youtube_id": "kJQP7kiw5Fk",
+          "type": "before-after"
+        }
+      ]
+    },
+    {
+      "slug": "high-end-motion",
+      "title": "High-End Motion Graphics",
+      "thumbnail": "https://i.ytimg.com/vi/hY7m5jjJ9mM/hqdefault.jpg",
+      "videos": [
+        {
+          "title": "Motion Graphics Sample",
+          "youtube_id": "hY7m5jjJ9mM",
+          "type": "before-after"
+        }
+      ]
+    }
+  ],
+  "whatsapp": "7078343501"
+}
