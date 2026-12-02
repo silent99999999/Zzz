@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #e6d6f7; }
+  .section { width: 100%; }
+  .section.white { background: #ffffff; }
+  .section.black { background: #000000; }
+  .section.purple { background: #e6d6f7; }
+
+  /* ===== PORTFOLIO TITLE ===== */
+  .portfolio-wrap { width: 100%; max-width: 1400px; margin: 0 auto; padding: 40px 20px; }
+  #banner { width: 100%; aspect-ratio: 2400 / 900; display: block; }
+  .letter { font: 900 290px "Unbounded", sans-serif; }
+
+  /* ===== MARQUEE ===== */
+  .marquee-container { width: 100%; overflow: hidden; background: #000; height: 70px; display: flex; align-items: center; }
+  .marquee-track { display: flex; white-space: nowrap; animation: scroll 8s linear infinite; }
+  .marquee-content { display: flex; align-items: center; }
+  .marquee-content span { font-size: 22px; font-weight: 600; color: #fff; letter-spacing: 2px; margin: 0 32px; text-transform: uppercase; font-family: Arial, sans-serif; }
+  .icon { font-size: 28px; margin: 0 2px !important; color: #D8B4FE; text-shadow: 0 0 6px #D8B4FE, 0 0 12px #C084FC, 0 0 18px #A855F7; }
+  @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* ===== INFLUENCER ===== */
+  .hero { position: relative; width: min(100%, 900px); margin: 40px auto; aspect-ratio: 1448 / 1086; }
+  .hero canvas { width: 100%; height: 100%; display: block; }
+
+  /* ===== ABOUT ME ===== */
+  .about-wrap { width: 100%; min-height: 100vh; position: relative; overflow: hidden; }
+  #stage { position: relative; width: 100%; max-width: 1920px; margin: 0 auto; height: 1080px; transform-origin: top center; }
+</style>
+<link rel="preload" href="assets/unbounded-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Rye-Regular.ttf" as="font" type="font/ttf" crossorigin>
+</head>
+<body>
+
+<!-- 1. PORTFOLIO TITLE -->
+<section class="section white">
+  <div class="portfolio-wrap">
+    <svg id="banner" viewBox="0 0 2400 900" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c085fa"/><stop offset="1" stop-color="#a057f3"/>
+        </linearGradient>
+        <filter id="faceShadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="10" dy="22" stdDeviation="20" flood-color="#000" flood-opacity=".24"/>
+        </filter>
+      </defs>
+      <g id="content">
+        <text id="editor" fill="#a057f3" font-size="48" font-family="Unbounded, sans-serif" font-weight="900" x="1200" y="180" text-anchor="middle">EDITOR</text>
+        <image id="face" href="assets/face.png" x="980" y="220" width="440" height="480" filter="url(#faceShadow)"/>
+        <text fill="#a057f3" font-size="220" font-family="Unbounded, sans-serif" font-weight="900" x="200" y="620">PORTF</text>
+        <text fill="#a057f3" font-size="220" font-family="Unbounded, sans-serif" font-weight="900" x="1480" y="620">LIO</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 2. MARQUEE -->
+<section class="section black">
+  <div class="marquee-container">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span>About Me</span><span class="icon">♠</span><span class="icon">♦</span>
+        <span>About Me</span><span class="icon">♠</span><span class="icon">♦</span>
+        <span>About Me</span><span class="icon">♠</span><span class="icon">♦</span>
+      </div>
+      <div class="marquee-content">
+        <span>About Me</span><span class="icon">♠</span><span class="icon">♦</span>
+        <span>About Me</span><span class="icon">♠</span><span class="icon">♦</span>
+        <span>About Me</span><span class="icon">♠</span><span class="icon">♦</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. INFLUENCER (text color black) -->
+<section class="section purple">
+  <div class="hero">
+    <canvas id="stage" width="1448" height="1086"></canvas>
+  </div>
+</section>
+
+<!-- 4. ABOUT ME placeholder note (full original is heavy; assets ready) -->
+<section class="section purple">
+  <div class="about-wrap">
+    <div id="stage">
+      <!-- About Me assets are in assets/ and ready. Full animated stage can be expanded if needed. -->
+      <div style="text-align:center; padding:80px 20px; color:#2b2540; font-family:Inter, sans-serif;">
+        <h2 style="font-size:72px; font-style:italic; margin-bottom:20px;">About Me</h2>
+        <p style="font-size:28px; max-width:800px; margin:0 auto; line-height:1.4;">
+          Video Editor & Motion Graphics Designer with 3+ years of experience.<br>
+          All assets (person, logos, collage) are included in the assets folder.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* Influencer animation – face color changed to black */
+(function () {
+  const W = 1448, H = 1086;
+  const CFG = {
+    bg: "#e6d6f7",
+    face: "#111111",          // black instead of white
+    side: "#3a1458",
+    edge: "#2a0d40",
+    phrase: ["VIDEO EDITOR", "clubdiamond", "MOTION DESIGNER", "diamondclub"],
+    fontSize: 190,
+    centerY: 455,
+    depth: 14,
+    speed: 760,
+    curve: 0.30,
+    lift: 26
+  };
+  const canvas = document.getElementById("stage");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const photo = new Image();
+  photo.src = "assets/person.png";
+
+  function club(c, x, y, s) {
+    const r = s * 0.24;
+    c.beginPath();
+    c.arc(x, y - s * 0.22, r, 0, Math.PI * 2);
+    c.arc(x - s * 0.25, y + s * 0.1, r, 0, Math.PI * 2);
+    c.arc(x + s * 0.25, y + s * 0.1, r, 0, Math.PI * 2);
+    c.fill();
+    c.beginPath();
+    c.moveTo(x - s * 0.06, y); c.lineTo(x + s * 0.06, y);
+    c.lineTo(x + s * 0.2, y + s * 0.5); c.lineTo(x - s * 0.2, y + s * 0.5);
+    c.closePath(); c.fill();
+  }
+  function diamond(c, x, y, s) {
+    c.beginPath();
+    c.moveTo(x, y - s * 0.5); c.lineTo(x + s * 0.34, y);
+    c.lineTo(x, y + s * 0.5); c.lineTo(x - s * 0.34, y);
+    c.closePath(); c.fill();
+  }
+
+  function buildStrip() {
+    const fs = CFG.fontSize, gap = fs * 0.45, sym = fs * 0.55;
+    const m = document.createElement("canvas").getContext("2d");
+    m.font = fs + "px Rye";
+    const items = []; let x = 0;
+    CFG.phrase.forEach(p => {
+      if (p === "clubdiamond" || p === "diamondclub") {
+        const order = p === "clubdiamond" ? ["club", "diamond"] : ["diamond", "club"];
+        x += gap * 0.5;
+        order.forEach(k => { items.push({ k, x: x + sym * 0.5 }); x += sym * 0.95; });
+        x += gap * 0.5;
+      } else {
+        items.push({ k: "text", t: p, x }); x += m.measureText(p).width + gap * 0.4;
+      }
+    });
+    const period = Math.round(x);
+    const h = Math.ceil(fs * 1.4 + CFG.depth);
+    const strip = document.createElement("canvas");
+    strip.width = period * 2 + 40; strip.height = h;
+    const c = strip.getContext("2d");
+    c.font = fs + "px Rye"; c.textBaseline = "middle";
+    const base = h / 2 - CFG.depth / 2;
+    const draw = (ox, oy, color) => {
+      c.fillStyle = color;
+      for (let rep = 0; rep < 2; rep++) items.forEach(it => {
+        const X = it.x + rep * period + ox, Y = base + oy;
+        if (it.k === "text") c.fillText(it.t, X, Y);
+        else if (it.k === "club") club(c, X, Y - fs * 0.05, sym);
+        else diamond(c, X, Y, sym);
+      });
+    };
+    for (let d = CFG.depth; d > 0; d--) draw(d * 0.7, d, CFG.side);
+    c.lineWidth = 3; c.strokeStyle = CFG.edge;
+    for (let rep = 0; rep < 2; rep++) items.forEach(it => {
+      if (it.k === "text") c.strokeText(it.t, it.x + rep * period, base);
+    });
+    draw(0, 0, CFG.face);
+    return { strip, period };
+  }
+
+  function start() {
+    const { strip, period } = buildStrip();
+    const t0 = performance.now();
+    const tick = now => {
+      const t = (now - t0) / 1000;
+      ctx.fillStyle = CFG.bg; ctx.fillRect(0, 0, W, H);
+      const scroll = (t * CFG.speed) % period;
+      const sh = strip.height, slice = 4;
+      for (let x = 0; x < W; x += slice) {
+        const n = (x + slice / 2 - W / 2) / (W / 2);
+        const s = 1 + CFG.curve * n * n;
+        const dh = sh * s;
+        const y = CFG.centerY - dh / 2 - CFG.lift * n * n;
+        ctx.drawImage(strip, scroll + x, 0, slice, sh, x, y, slice + 0.6, dh);
+      }
+      if (photo.complete) ctx.drawImage(photo, 0, 0, W, H);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  const font = new FontFace("Rye", "url(assets/Rye-Regular.ttf)");
+  font.load().then(f => { document.fonts.add(f); start(); }).catch(() => start());
+})();
+</script>
+
+</body>
+</html>
